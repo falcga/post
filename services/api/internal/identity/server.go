@@ -212,11 +212,50 @@ func bufferRequest(w http.ResponseWriter, r *http.Request) error {
 	return nil
 }
 
-func clientHost(r *http.Request) string {
-	if ip := net.ParseIP(r.Header.Get("X-Svyaz-Client-IP")); ip != nil {
-		return ip.String()
+var trustedProxyNets = loadTrustedProxies(config.Env("TRUSTED_PROXY_CIDRS", "127.0.0.0/8,::1/128,172.16.0.0/12"))
+
+func loadTrustedProxies(value string) []*net.IPNet {
+	var nets []*net.IPNet
+	for _, item := range strings.Split(value, ",") {
+		item = strings.TrimSpace(item)
+		if item == "" {
+			continue
+		}
+		if !strings.Contains(item, "/") {
+			if ip := net.ParseIP(item); ip != nil {
+				bits := len(ip) * 8
+				item = fmt.Sprintf("%s/%d", ip.String(), bits)
+			} else {
+				continue
+			}
+		}
+		if _, n, err := net.ParseCIDR(item); err == nil {
+			nets = append(nets, n)
+		}
 	}
+	return nets
+}
+
+func isTrustedProxy(ip net.IP) bool {
+	for _, n := range trustedProxyNets {
+		if n.Contains(ip) {
+			return true
+		}
+	}
+	return false
+}
+
+// clientHost returns the real client IP. The X-Svyaz-Client-IP header set by
+// the reverse proxy is honored ONLY when the immediate peer is a trusted proxy,
+// otherwise it can be spoofed to bypass all per-IP rate limits.
+func clientHost(r *http.Request) string {
 	host, _, _ := net.SplitHostPort(r.RemoteAddr)
+	peer := net.ParseIP(host)
+	if peer != nil && isTrustedProxy(peer) {
+		if fwd := net.ParseIP(r.Header.Get("X-Svyaz-Client-IP")); fwd != nil {
+			return fwd.String()
+		}
+	}
 	return host
 }
 
@@ -307,6 +346,11 @@ func (s *Server) dispatch(w http.ResponseWriter, r *http.Request) (int, any, err
 	p := strings.TrimPrefix(r.URL.Path, "/api/v1")
 
 	if strings.HasPrefix(p, "/hooks/") && strings.Count(p, "/") == 2 && r.Method == "POST" && s.Webhook != nil {
+		// Webhook execution is a mutation: apply the same cross-site guard as the
+		// rest of mutating requests (defense-in-depth; secrets still authorize).
+		if r.Header.Get("Origin") != "" || r.Header.Get("Sec-Fetch-Site") == "cross-site" {
+			return 0, nil, fail(403, "csrf_failed")
+		}
 		host := clientHost(r)
 		if err := s.rate(r.Context(), "hook-ip:"+fmt.Sprintf("%x", digest(host)), 60); err != nil {
 			return 0, nil, err

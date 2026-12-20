@@ -3,6 +3,7 @@ package guild
 import (
 	"crypto/hmac"
 	"encoding/json"
+	"errors"
 	"github.com/jackc/pgx/v5"
 	"net/http"
 	"strings"
@@ -136,11 +137,15 @@ func (s *Server) ExecuteWebhook(w http.ResponseWriter, r *http.Request) (int, an
 	var stored []byte
 	var channel, creator, name, avatar string
 	err := s.DB.QueryRow(r.Context(), `SELECT secret_hash,channel_id::text,creator_id::text,name,avatar FROM guild.webhooks WHERE id=$1 AND revoked_at IS NULL`, id).Scan(&stored, &channel, &creator, &name, &avatar)
-	if err == pgx.ErrNoRows || err == nil && !hmac.Equal(stored, hash(secret)) {
+	if errors.Is(err, pgx.ErrNoRows) {
+		_ = hmac.Equal(hash("timing-equalizer"), hash(secret)) // constant-time dummy compare
 		return 0, nil, fail(404, "webhook_unavailable")
 	}
 	if err != nil {
 		return 0, nil, err
+	}
+	if len(stored) == 0 || !hmac.Equal(stored, hash(secret)) {
+		return 0, nil, fail(404, "webhook_unavailable")
 	}
 	actor := c.AuthSession{User: c.PublicProfile{ID: creator}}
 	room, err := s.chatRoom(r, actor, "channel", channel)
