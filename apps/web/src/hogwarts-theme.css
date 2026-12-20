@@ -1,0 +1,468 @@
+:root {
+  --surface: #1b1421;
+  --canvas: #100c15;
+  --subtle: #281d31;
+  --hover: #382842;
+  --selected: #452c48;
+  --muted: #b7aabd;
+  --line: #47334f;
+  --accent: #c9a64e;
+  --accent-hover: #e0c36d;
+  --accent-soft: #c9a64e24;
+  --focus: #f0d477;
+  --danger: #e2777d;
+  --success: #8bcf9d;
+}
+
+body {
+  background:
+    radial-gradient(circle at 12% 0, #4b2d4d 0, transparent 30rem),
+    var(--canvas);
+}
+
+.identity {
+  background: var(--surface);
+}
+
+.identity.id-login {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(520px, 1.08fr);
+  position: relative;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: #100c15;
+}
+
+html:has(.identity.id-login) {
+  background: #100c15;
+}
+
+.identity.id-login .id-welcome {
+  position: relative;
+  top: auto;
+  left: auto;
+  z-index: 1;
+  isolation: isolate;
+  width: auto;
+  min-height: 100dvh;
+  padding: 48px clamp(36px, 6vw, 104px);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 22% 14%, #754c42 0, transparent 19rem),
+    radial-gradient(circle at 80% 82%, #38245e 0, transparent 22rem),
+    linear-gradient(145deg, #21152b 0%, #120d18 72%);
+}
+
+.identity .id-welcome-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0;
+}
+
+.identity .id-welcome-status,
+.identity .id-welcome-foot {
+  color: #d7c8a9;
+  font-size: 10px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.identity .id-welcome-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.identity .id-welcome-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e2bd5d;
+  box-shadow: 0 0 0 4px #e2bd5d1f, 0 0 16px #e2bd5d;
+}
+
+.identity .id-welcome-content {
+  max-width: 660px;
+  padding: 11vh 0 6vh;
+}
+
+.identity .id-welcome-content .id-kicker {
+  margin: 0 0 20px;
+  color: #e2bd5d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.identity .id-welcome-content h1 {
+  max-width: 620px;
+  margin: 0;
+  color: #fff3d3;
+  font-size: clamp(42px, 4.5vw, 68px);
+  font-weight: 620;
+  letter-spacing: -2.7px;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.identity .id-welcome-lede {
+  max-width: 470px;
+  margin: 28px 0 34px;
+  color: #d3c4d5;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.identity .id-house-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 540px;
+}
+
+.identity .id-house-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 11px 9px;
+  border: 1px solid #ffffff1a;
+  border-radius: 8px;
+  color: #f8edc9;
+  background: #ffffff0b;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.identity .id-house-card b {
+  display: grid;
+  flex: 0 0 24px;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  color: #fff3d3;
+}
+
+.identity .id-house-card.gryffindor b {
+  background: #922f3d;
+}
+
+.identity .id-house-card.slytherin b {
+  background: #2d6c5a;
+}
+
+.identity .id-house-card.ravenclaw b {
+  background: #365f99;
+}
+
+.identity .id-house-card.hufflepuff b {
+  background: #a1742b;
+}
+
+.identity .id-welcome-note {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  max-width: 540px;
+  margin-top: 30px;
+  padding: 15px 17px;
+  border: 1px solid #e2bd5d38;
+  border-radius: 12px;
+  background: #f0d4770d;
+}
+
+.identity .id-welcome-seal {
+  display: grid;
+  flex: 0 0 34px;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #e2bd5d88;
+  border-radius: 50%;
+  color: #f0d477;
+  font-size: 17px;
+}
+
+.identity .id-welcome-note strong,
+.identity .id-welcome-note small {
+  display: block;
+}
+
+.identity .id-welcome-note strong {
+  color: #fff0c8;
+  font-size: 12px;
+}
+
+.identity .id-welcome-note small {
+  margin-top: 4px;
+  color: #baaabf;
+  font-size: 11px;
+}
+
+.identity .id-welcome-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0;
+  color: #9988a2;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.identity.id-login .id-login-main {
+  display: grid;
+  place-items: center;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 48px clamp(36px, 7vw, 140px);
+  background: #100c15;
+}
+
+.identity .id-auth-kicker {
+  margin: 0 0 15px;
+  color: #c9a64e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.identity .id-welcome::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -9rem;
+  bottom: -10rem;
+  width: 26rem;
+  height: 26rem;
+  border: 1px solid #f0d47726;
+  border-radius: 50%;
+}
+
+.identity .id-welcome .brand {
+  color: #f8edc9;
+}
+
+.identity .id-welcome p {
+  color: #d3c4d5;
+}
+
+.identity .id-login-main {
+  background: radial-gradient(circle at 70% 20%, #3b294844, transparent 26rem);
+}
+
+.identity .id-auth-card {
+  padding: 34px;
+  border: 1px solid #82623e;
+  border-radius: 16px;
+  background: #21182a;
+  box-shadow: 0 24px 70px #0008, inset 0 1px #f0d47718;
+}
+
+.identity .id-auth-card h2 {
+  color: #f8edc9;
+}
+
+.identity .id-auth-card > p,
+.identity .id-switch {
+  color: #c2b3c8;
+}
+
+.identity button.id-primary {
+  background: #861f3d;
+  border-color: #d9b85d;
+  color: #fff7dd;
+  box-shadow: 0 8px 18px #0004;
+}
+
+.identity button.id-primary:hover {
+  background: #a52c4b;
+  border-color: #f0d477;
+}
+
+.identity .id-switch button,
+.identity a {
+  color: #e2c36b;
+}
+
+.identity .id-account .id-sidebar,
+.identity .server-rail {
+  background: #130e19;
+  border-color: #3b2943;
+}
+
+.identity .id-sidebar {
+  color: #f1e8d1;
+}
+
+.identity .server-rail {
+  box-shadow: inset -1px 0 #f0d47712;
+}
+
+.identity .app-topbar {
+  background: #191120;
+  border-color: #3b2943;
+}
+
+.identity .server-rail .rail-home,
+.identity .server-rail .rail-add {
+  color: #f0d477;
+  background: #34203a;
+  border-color: #806039;
+}
+
+.identity .server-rail .rail-server {
+  border: 1px solid #ffffff12;
+  color: #fff4d1;
+}
+
+.identity .server-rail .rail-server.sky,
+.identity .guild-icon.sky {
+  background: #243f67;
+  color: #d9e7ff;
+}
+
+.identity .server-rail .rail-server.mint,
+.identity .guild-icon.mint {
+  background: #234b3e;
+  color: #d9f3dc;
+}
+
+.identity .server-rail .rail-server.amber,
+.identity .guild-icon.amber {
+  background: #714329;
+  color: #ffe6af;
+}
+
+.identity .server-rail .rail-server.rose,
+.identity .guild-icon.rose {
+  background: #72263f;
+  color: #ffe0e8;
+}
+
+.identity .guild-layout {
+  border-color: #4a3550;
+  background: #1b1421;
+  box-shadow: 0 18px 48px #0003;
+}
+
+.identity .guild-list,
+.identity .guild-channels > aside {
+  background: #201728;
+  border-color: #4a3550;
+}
+
+.identity .guild-list button[aria-current],
+.identity .guild-tabs button[aria-current],
+.identity .guild-channel[aria-current] {
+  background: #4b2c4b;
+  color: #f0d477;
+}
+
+.identity .guild-tabs {
+  border-color: #4a3550;
+}
+
+.identity .guild-heading p,
+.identity .guild-count,
+.identity .guild-category strong,
+.identity .guild-channel small {
+  color: #b8a8bd;
+}
+
+.identity .guild-channel-detail,
+.identity .guild-space {
+  color: #eee5ef;
+}
+
+.identity .id-avatar,
+.identity .dm-avatar,
+.identity .chat-avatar {
+  background: #7f1f3b;
+  color: #ffeec2;
+}
+
+.identity .id-avatar.mint,
+.identity .id-avatar.sky,
+.identity .id-avatar.amber,
+.identity .id-avatar.rose {
+  color: #fff1c8;
+}
+
+.voice-panel {
+  border-color: #6f4f37;
+  background: #19121f;
+  box-shadow: 0 18px 48px #0008;
+}
+
+.voice-stage-header,
+.voice-lobby {
+  background: #21172b;
+  border-color: #4a3550;
+}
+
+.soundboard-panel {
+  border-color: #806039;
+  background: #21182a;
+}
+
+.soundboard-tile:hover,
+.soundboard-add:hover {
+  background: #4b2c4b;
+  border-color: #d9b85d;
+}
+
+@media (max-width: 760px) {
+  .identity.id-login {
+    display: block;
+  }
+
+  .identity .id-welcome {
+    min-height: auto;
+    padding: 28px 24px 34px;
+  }
+
+  .identity .id-welcome-status,
+  .identity .id-welcome-foot span:last-child {
+    display: none;
+  }
+
+  .identity .id-welcome-content {
+    padding: 64px 0 20px;
+  }
+
+  .identity .id-welcome-content h1 {
+    font-size: clamp(42px, 13vw, 64px);
+    letter-spacing: -2.5px;
+  }
+
+  .identity .id-house-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .identity .id-welcome-foot {
+    display: block;
+  }
+
+  .identity.id-login .id-login-main {
+    min-height: auto;
+    padding: 32px 20px 48px;
+  }
+
+  .identity .id-auth-card {
+    padding: 26px 20px;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+  }
+}
